@@ -14,7 +14,7 @@
   <!-- Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
   <link href="{{ '/assets/css/style.css' | relative_url }}" rel="stylesheet">
 <script>
 function copyPermalink(event, el) {
@@ -67,12 +67,22 @@ function copyPermalink(event, el) {
     </div><!-- .inner -->
   </div><!-- .site -->
 
+  <!-- Лайтбокс для просмотра фото -->
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Image gallery" hidden>
+  <button class="gallery-lightbox-close" type="button" aria-label="Close gallery">&times;</button>
+  <button class="gallery-lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
+  <img class="gallery-lightbox-image" id="galleryLightboxImage" src="" alt="">
+  <button class="gallery-lightbox-next" type="button" aria-label="Next image">&#8250;</button>
+  <div class="gallery-lightbox-counter" id="galleryLightboxCounter"></div>
+</div>
+
   <!-- Scripts -->
   {% if site.google_analytics %}
     {% include google_analytics.html %}
   {% endif %}
   <!-- <script src="{{ '/assets/js/plugins.js' | relative_url }}"></script> -->
   <script src="{{ '/assets/js/custom.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/lightbox.js' | relative_url }}"></script>
 
 </body>
 </html>

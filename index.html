@@ -2,156 +2,326 @@
 layout: default
 ---
 
+
 <main class="main-content fadeInDown delay_075s">
 
-  <div class="find-block">
-  Find QSL cards for
-  {% assign series_sorted = site.series | sort: "title" %}
-  <select id="seriesSelect">
-    {% for s in series_sorted %}
-      <option value="{{ s.code }}">{{ s.title }}</option>
-    {% endfor %}
-  </select>
-  <button onclick="goToSeries()">GO</button>
+
+
+<div class="feature-box">
+  <div class="feature-box-image">
+    <img src="/assets/images/moscow.jpg" alt="">
   </div>
 
+  <div class="feature-box-content">
 
+    <h2>Привет! Welcome! CQ-CQ-CQ!</h2>
+
+    <p>I'm Eugene from Moscow, the capital of Russia. Here are my QSL cards
+	(dating from 2021 onwards). Most were received during radio listening
+	sessions in Moscow, the Moscow Region, and occasionally St. Petersburg
+	Radio is a miracle! Listen to shortwave!
+    </p>
+  </div>
+</div>
+
+
+  <div class="find-block">
+    {% assign series_sorted = site.series | sort: "title" %}
+    <select id="seriesSelect">
+      {% for s in series_sorted %}
+        <option value="{{ s.code }}">{{ s.title }}</option>
+      {% endfor %}
+    </select>
+    <button type="button" onclick="goToSeries()">GO</button>
+  </div>
+
+  <div id="post-list">
   {% for post in paginator.posts %}
   <article class="post">
     <header class="post-header">
-      <h2 class="post-title"><a href="{{ site.baseurl }}/series/{{ post.serie }}#{{ post.date | date: "%Y-%m-%d" }}" rel="bookmark">{{post.title}}</a></h2>
-      <time class="post-date" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{post.date | date: "%B %-d, %Y" }}</time>
+      <time class="post-date" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+
+      <h2 class="post-title">
+        <a href="{{ site.baseurl }}/series/{{ post.serie }}#{{ post.date | date: "%Y-%m-%d" }}" rel="bookmark">{{ post.title }}</a>
+      </h2>
+
+      {% assign post_serie = site.series | where: "code", post.serie | first %}
+      {% assign reception = post.receptions | first %}
+      {% assign post_kind = post.kind | downcase %}
+      {% assign serie_downcased = post_serie.title | downcase %}
+      
       <div class="post-meta">
-        {% if post.tags.size > 0 %}<span
-          class="post-tags"> in
-          {% for tag in post.tags %}<a href="{{ site.baseurl }}/tags/#{{ tag | cgi_escape }}" rel="tag">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}
-      </div><!-- .post-meta -->
+          <span class="post-tags">
+            
+            <a href="#" rel="tag" class="tag-link" onclick="return false;">{{ post_kind }}</a>
+            {% if reception.receiver == "websdr" %}
+            <a href="#" rel="tag" class="tag-link" onclick="return false;">websdr</a>
+            {% endif %}
+            <a href="{{ site.baseurl }}/series/{{ post.serie | cgi_escape }}" rel="tag" class="tag-link">{{ serie_downcased }}</a>
+             
+        {% if post.tags.size > 0 %}
+            {% for tag in post.tags %}
+              <a href="{{ site.baseurl }}/tags/#{{ tag | cgi_escape }}" rel="tag" class="tag-link">{{ tag }}</a>
+            {% endfor %}
+        {% endif %}
+          </span>
+      </div>
 
       {% if post.feature_image and post.feature_image != "" %}
       <figure class="post-thumbnail image-card width-wide">
-        <a href="{{site.baseurl}}{{post.url}}"><img src="{{ post.feature_image | relative_url }}"
-            alt="{{ post.title }}"></a>
-      </figure><!-- .post-thumbnail -->
+        <a href="{{ site.baseurl }}{{ post.url }}">
+          <img src="{{ post.feature_image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+        </a>
+      </figure>
       {% endif %}
 
-    {% if post.gallery %}
-    <div class="post-gallery" data-smart-gallery>
-      {% for image in post.gallery %}
-      {% assign link = image | split: ':' | last %}
-      <img src="{{ link }}" alt="" loading="lazy">
-      {% endfor %}
-    </div>
-    {% endif %}  
+    </header>
+
+        <span class="post-summary">
+        {% assign prefix1 = post.mail_to | slice: 0, 7 %}
+        {% assign prefix2 = post.mail_to | slice: 0, 4 %}
+        {%- capture address -%}
+          {%- if prefix1 == 'mailto:' -%}
+          <a href="{{ post.mail_to }}">email</a>
+          {%- elsif prefix2 == 'http' -%}
+          <a href="{{ post.mail_to }}">web-form</a>
+          {%- elsif post.mail_to == 'web-form' -%}
+          web-form
+          {%- else -%}
+          snail male
+          {%- endif -%}
+        {%- endcapture -%}
+        {% assign date1 = post.report_sent %}
+        {% assign date2 = post.responce_received %}
+	{% assign d1 = date1 | date: "%s" | plus: 0 %}
+	{% assign d2 = date2 | date: "%s" | plus: 0 %}	
+	{% assign diff = d2 | minus: d1 %}
+	{% assign days = diff | divided_by: 86400 %}
+	{%- capture duration -%}
+	{%- if days == 0 -%}
+	  on the same day
+	{%- else -%}
+	  {% assign y1 = date1 | date: "%Y" | plus: 0 %}
+	  {% assign y2 = date2 | date: "%Y" | plus: 0 %}
+	  {% assign m1 = date1 | date: "%m" | plus: 0 %}
+	  {% assign m2 = date2 | date: "%m" | plus: 0 %}
+	  {% assign day1 = date1 | date: "%d" | plus: 0 %}
+	  {% assign day2 = date2 | date: "%d" | plus: 0 %}
+	
+	  {% assign months = y2 | minus: y1 | times: 12 | plus: m2 | minus: m1 %}
+	  {% if day2 < day1 %}
+	    {% assign months = months | minus: 1 %}
+	  {% endif %}
+	
+	  {%- if months <= 0 -%}
+	    {{ days }} day{% unless days == 1 %}s{% endunless %} later
+	  {%- elsif months < 12 -%}
+	    {{ months }} month{% unless months == 1 %}s{% endunless %} later
+	  {%- else -%}
+	    {% assign years = months | divided_by: 12 %}
+	    {{ years }} year{% unless years == 1 %}s{% endunless %} later
+	  {%- endif -%}
+	{%- endif -%}
+        {%- endcapture -%}
+
+        {% if reception %}
+        <p>The broadcast was heard on {{ reception.date | date: "%B %-d, %Y" }},
+	   at a frequency of {{ reception.frequency }} in {{ reception.location }}.
+           A report was sent via {{ address }}.
+           {{ post.kind }} was received {{ duration }}. <a href="{{ post.url }}">More...</a>
+        </p>
+        {% endif %}
+        </span>
+
+	{% if post.gallery %}
+	<div class="gallery-carousel" data-gallery-carousel>
+	  <button class="gallery-arrow gallery-arrow-prev"
+	          type="button" aria-label="Предыдущие изображения">
+	    &#10094;
+	  </button>
+	
+	  <div class="post-gallery" data-smart-gallery>
+	    {% for image in post.gallery %}
+	    {% assign link = image | split: ':' | last %}
+        <img src="{{ link }}" alt="" loading="lazy">
+	    {% endfor %}
+	  </div>
+	
+	  <button class="gallery-arrow gallery-arrow-next"
+	          type="button" aria-label="Следующие изображения">
+	    &#10095;
+	  </button>
+	</div>
+	{% endif %}
 
 
-    </header><!-- .post-header -->
+    <!--
     <div class="post-content">
       {% if post.content contains '<!--more-->' %}
-      {{ post.content | split:'<!--more-->' | first }}
-      <p class="read-more"><a href="{{ site.baseurl }}{{ post.url }}" class="read-more-link">Continue reading &rarr;</a>
-      </p>
+        {{ post.content | split:'<!--more-->' | first }}
+        <p class="read-more">
+          <a href="{{ site.baseurl }}{{ post.url }}" class="read-more-link">Continue reading &rarr;</a>
+        </p>
       {% else %}
-      {{ post.content }}
-      {% endif %}
-    </div><!-- .post-content -->
-  </article><!-- .post -->
-  {% endfor %}
-
-  {% if paginator.total_pages > 1 %}
-  <nav class="pagination">
-    <h2 class="screen-reader-text">Posts navigation</h2>
-    <div class="nav-links">
-      {% if paginator.previous_page %}
-      <a href="{{ paginator.previous_page_path | relative_url }}" class="newer-posts">&larr; Newer Posts</a>
-      {% endif %}
-      <span class="page-number">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-      {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path | relative_url }}" class="older-posts">Older Posts &rarr;</a>
+        {{ post.content }}
       {% endif %}
     </div>
-  </nav><!-- .pagination -->
+    -->
+  </article>
+  {% endfor %}
+  </div> <!-- div.post-list -->
+
+  <div id="pagination">
+  {% if paginator.next_page %}
+  <nav class="pagination">
+      <a href="{{ paginator.next_page_path | relative_url }}" class="load-more">Load more &darr;</a>
+  </nav>
   {% endif %}
-
-</main><!-- .site-main -->
-
-<script>
-function goToSeries() {
-  const value = document.getElementById('seriesSelect').value;
-  window.location.href = '/series/' + value + '.html';
-}
-</script>
-
-  <!-- Лайтбокс для просмотра фото -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true">
-    <img alt="" id="lightbox-img" src="">
   </div>
 
-  <script>
-    // Простейший lightbox: при клике на картинку открываем её в модальном окне
-    (function(){
-      const lb = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lightbox-img');
-      document.querySelectorAll('.post-gallery img').forEach(img=>{
-        img.style.cursor='zoom-in';
-        img.addEventListener('click', ()=>{
-          lbImg.src = img.src.replace('small','full');
-          lb.style.display = 'flex';
-          lb.setAttribute('aria-hidden','false');
-        });
-      });
-      lb.addEventListener('click', (e)=>{ if(e.target===lb||e.target===lbImg) { lb.style.display='none'; lb.setAttribute('aria-hidden','true'); lbImg.src=''; } });
-    })();
-  </script>
+</main>
 
 <script>
-function updateGalleryColumns() {
-  const galleries = document.querySelectorAll(".post-gallery");
-  
-  const width = window.innerWidth;
+  function goToSeries() {
+    const select = document.getElementById('seriesSelect');
+    if (select && select.value) {
+      window.location.href = '{{ site.baseurl }}/series/' + encodeURIComponent(select.value) + '.html';
+    }
+  }
 
-  galleries.forEach(gallery => {
-    gallery.classList.remove("single");
-    gallery.classList.remove("two");
-    gallery.classList.remove("three-vertical");
-    gallery.classList.remove("many");
 
-	if (width < 600) {
-		gallery.classList.add("single");
-		return;
-	}
-	  
-    const imgs = Array.from(gallery.querySelectorAll("img"));
-    const count = imgs.length;
 
-    if (count === 1) {
-      gallery.classList.add("single");
-      return;
+(function () {
+  let loading = false;
+
+  const storageKey = 'loadedPostsPages';
+  const scrollKey = 'postsScrollPosition';
+
+  history.scrollRestoration = 'manual';
+
+  function getLoadedPage() {
+    return Number(sessionStorage.getItem(storageKey) || 1);
+  }
+
+  function setLoadedPage(page) {
+    sessionStorage.setItem(storageKey, page);
+  }
+
+  async function loadPage(url, page) {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
     }
 
-    if (count === 2) {
-      gallery.classList.add("two");
-      return;
+    const html = await response.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+    const newPosts = doc.querySelector('#post-list');
+    const newPagination = doc.querySelector('#pagination');
+
+    const currentPosts = document.querySelector('#post-list');
+    const currentPagination = document.querySelector('#pagination');
+
+    if (!newPosts || !newPagination || !currentPosts) {
+      throw new Error('Pagination containers not found');
     }
 
-    if (count === 3) {
-      // Проверяем, все ли картинки вертикальные
-      let verticals = 0;
-      imgs.forEach(img => {
-        if (img.naturalHeight > img.naturalWidth) verticals++;
-      });
+    currentPosts.insertAdjacentHTML('beforeend', newPosts.innerHTML);
 
-      if (verticals === 3) {
-        gallery.classList.add("three-vertical");
-        return;
-      }
+    if (currentPagination) {
+      currentPagination.replaceWith(newPagination);
     }
-    
-    gallery.classList.add("many");
+
+    setLoadedPage(page);
+
+    document.dispatchEvent(new Event('posts:updated'));
+  }
+
+  async function loadMore(link) {
+    if (loading) return;
+
+    loading = true;
+
+    const button = document.querySelector('#pagination .load-more');
+
+    if (button) {
+      button.textContent = 'Loading...';
+      button.style.pointerEvents = 'none';
+    }
+
+    try {
+      const page = getLoadedPage() + 1;
+      await loadPage(link.href, page);
+    } catch (error) {
+      console.error('Load more error:', error);
+      window.location.href = link.href;
+    } finally {
+      loading = false;
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('#pagination .load-more');
+
+    if (!link) return;
+
+    if (event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey ||
+        event.button !== 0) return;
+
+    event.preventDefault();
+    loadMore(link);
   });
-}
+
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('a');
+
+    if (!link || link.closest('#pagination')) return;
+
+    if (link.hostname !== location.hostname) return;
+
+    sessionStorage.setItem(scrollKey, window.scrollY);
+  });
+
+  window.addEventListener('pageshow', function (event) {
+    const savedPosition = sessionStorage.getItem(scrollKey);
+
+    if (savedPosition === null) return;
+
+    requestAnimationFrame(() => {
+      window.scrollTo(0, Number(savedPosition));
+    });
+  });
+
+  // Restore previously loaded pages.
+  async function restorePages() {
+    const targetPage = getLoadedPage();
+
+    if (targetPage <= 1) return;
+
+    loading = true;
+
+    try {
+      for (let page = 2; page <= targetPage; page++) {
+        const link = document.querySelector('#pagination .load-more');
+
+        if (!link) break;
+
+        await loadPage(link.href, page);
+      }
+    } catch (error) {
+      console.error('Restore error:', error);
+      sessionStorage.removeItem(storageKey);
+    } finally {
+      loading = false;
+    }
+  }
+
+  restorePages();
+
+})();
 
 
-window.addEventListener('resize', updateGalleryColumns);
-window.addEventListener('DOMContentLoaded', updateGalleryColumns);
 
 </script>

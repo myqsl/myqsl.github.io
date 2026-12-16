@@ -1,6 +1,6 @@
 ---
 code: "twr_africa"
 title: "Trans World Radio (Africa)"
-country: "eswatini"
+country: "south_africa"
 kind: "religious"
 ---

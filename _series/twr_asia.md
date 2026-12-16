@@ -1,7 +1,7 @@
 ---
 code: "twr_asia"
 title: "Trans World Radio (Asia)"
-country: "guam"
-itu: "GUM"
+country: "usa"
+itu: "USA"
 kind: "religious"
 ---

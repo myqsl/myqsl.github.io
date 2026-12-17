@@ -84,19 +84,19 @@ document.querySelectorAll('.post-gallery img').forEach(img => {
   function showImage(index) {
     current = (index + images.length) % images.length;
 
-    lbImg.src = images[current].src.replace('small', 'full');
+    lbImg.src = images[current].href;
     counter.textContent = `${current + 1} / ${images.length}`;
 
     prevBtn.hidden = images.length < 2;
     nextBtn.hidden = images.length < 2;
   }
 
-  function openLightbox(img) {
+  function openLightbox(link) {
     images = Array.from(
-      img.closest('.post-gallery').querySelectorAll('img')
+      link.closest('.post-gallery').querySelectorAll('a:has(img)')
     );
 
-    showImage(images.indexOf(img));
+    showImage(images.indexOf(link));
 
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -109,8 +109,8 @@ document.querySelectorAll('.post-gallery img').forEach(img => {
   }
 
   document.addEventListener('click', event => {
-    const img = event.target.closest('.post-gallery img');
-    if (img) openLightbox(img);
+    const link = event.target.closest('.post-gallery a:has(img)');
+    if (link) { event.preventDefault(); openLightbox(link); }
   });
 
   closeBtn.addEventListener('click', closeLightbox);

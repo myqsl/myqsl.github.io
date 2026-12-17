@@ -111,6 +111,8 @@
     justify-content: center;
     flex-wrap: wrap;
     width: 100%;
+    flex-direction: column;
+    align-items: center;
 }
 
 .post-summary p {

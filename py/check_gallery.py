@@ -1,14 +1,17 @@
-
+import os
+import sys
 import re
 from pathlib import Path
 import yaml
 
-PATH_RE = re.compile(
-    r'^/assets/qsl/\d{4}/[^/:]+/(?:'
-    r'[^/:]+_(?:full|small)\.jpg|'
-    r'(?:full|small)/[^/:]+\.jpg'
-    r')$'
-)
+# PATH_RE = re.compile(
+#    r'^/assets/qsl/\d{4}/[^/:]+/(?:'
+#    r'[^/:]+_(?:full|small)\.jpg|'
+#    r'(?:full|small)/[^/:]+\.jpg'
+#    r')$'
+# )
+
+images = {} # what : where
 
 for post in Path('_posts').glob('*.md'):
     content = post.read_text(encoding='utf-8')
@@ -40,6 +43,28 @@ for post in Path('_posts').glob('*.md'):
             continue
 
         paths = item.split(':')
-        if len(paths) not in (1, 2) or not all(PATH_RE.fullmatch(p) for p in paths):
-            print(post) # print(f'{post}: invalid gallery entry: {item}')
+        if len(paths) not in (1, 2):
+            print(post)
+            print(f'{post}: wrong paths count: {item!r}', file=sys.stderr)
+            break
+        if len(paths) == 2 and paths[0] == paths[1]:
+            print(post)
+            print(f'{post}: same small and full: {paths[0]}', file=sys.stderr)
+            break
+        invalid = False
+        for p in set(paths):
+            if not os.path.exists('./' + p):
+                print(post)
+                print(f'{post}: no file: {p}', file=sys.stderr)
+                invalid = True
+            if not p.endswith('.jpg'):
+                print(post)
+                print(f'{post}: not a jpeg: {p}', file=sys.stderr)
+                invalid = True
+            if p in images:
+                print(post)
+                print(f'{post}: used in {images[p]}: {p}', file=sys.stderr)
+                invalid = True
+            images[p] = post
+        if invalid:
             break

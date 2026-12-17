@@ -134,8 +134,12 @@ The equipment was {{ reception.receiver }} with {{ reception.antenna }}.
 
 <div class="post-gallery">
 {% for image in page.gallery %}
-{% assign small_image = image | split: ":" | last %}
-<img src="{{ small_image }}" alt="" loading="lazy"/>
+{% assign imgid = image | split: '|' | first %}
+{% assign alt = image | remove_first: imgid | remove_first: '|' %}
+{% assign p = page.date | date: "%Y/%m/%d" %}
+<a href="/assets/q/{{ p }}/{{ imgid }}.jpg" alt="{{ alt }}">
+<img src="/assets/q/{{ p }}/{{ imgid }}.300.jpg" alt="{{ alt }}" loading="lazy">
+</a>
 {% endfor %}
 </div><!-- post-gallery -->
 

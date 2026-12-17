@@ -7,19 +7,18 @@ responce_sent: 2023-09-16
 responce_received: 2023-09-16
 serie: frsholland
 receptions:
-  - frequency: 6185 kHz
-    language: English
-    date: 2023-07-23
-    time: 18.59-19.56
-    location: Moscow, Russia (inside city)
-    receiver: BELKA
-    antenna: its telescopic
-    station: piepzender
-    youtube_id: QY8RNrw3L7o
-
+- frequency: 6185 kHz
+  language: English
+  date: 2023-07-23
+  time: 18.59-19.56
+  location: Moscow, Russia (inside city)
+  receiver: BELKA
+  antenna: its telescopic
+  station: piepzender
+  youtube_id: QY8RNrw3L7o
 gallery:
-  - /assets/qsl/2023/frsh/full/frsh_jul2023_p1.jpg:/assets/qsl/2023/frsh/small/frsh_jul2023_p1.jpg
-  - /assets/qsl/2023/frsh/full/frsh_jul2023_p2.jpg:/assets/qsl/2023/frsh/small/frsh_jul2023_p2.jpg
+- de16281d0c|
+- 7887a03f83|
 ---
 
 Two pdfs were attached to the email from FRS-Holland:

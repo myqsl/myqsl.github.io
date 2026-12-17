@@ -66,15 +66,7 @@ layout: default
         {% endif %}
           </span>
       </div>
-
-      {% if post.feature_image and post.feature_image != "" %}
-      <figure class="post-thumbnail image-card width-wide">
-        <a href="{{ site.baseurl }}{{ post.url }}">
-          <img src="{{ post.feature_image | relative_url }}" alt="{{ post.title }}" loading="lazy">
-        </a>
-      </figure>
-      {% endif %}
-
+  
     </header>
 
         <span class="post-summary">
@@ -142,8 +134,12 @@ layout: default
 	
 	  <div class="post-gallery" data-smart-gallery>
 	    {% for image in post.gallery %}
-	    {% assign link = image | split: ':' | last %}
-        <img src="{{ link }}" alt="" loading="lazy">
+	    {% assign imgid = image | split: '|' | first %}
+        {% assign alt = image | remove_first: imgid | remove_first: '|' %}
+        {% assign p = post.date | date: "%Y/%m/%d" %}
+        <a href="/assets/q/{{ p }}/{{ imgid }}.jpg" alt="{{ alt }}">
+        <img src="/assets/q/{{ p }}/{{ imgid }}.300.jpg" alt="{{ alt }}" loading="lazy">
+        </a>
 	    {% endfor %}
 	  </div>
 	

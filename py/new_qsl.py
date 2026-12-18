@@ -96,6 +96,15 @@ with tempfile.TemporaryDirectory() as tmpdir:
                 raise ValueError(f'Path with alt expected: {arg}')
             add_jpeg_to_gallery(path, arg_parts[1])
 
+        elif path.endswith('.png'):
+
+            if len(arg_parts) != 2:
+                raise ValueError(f'Path with alt expected: {arg}')
+            png_hex_id = hashlib.sha256(Path(path).read_bytes()).hexdigest()[:10]
+            jpeg_path = os.path.join(tmpdir, f'{png_hex_id}.jpg')
+            subprocess.run(['convert', path, jpeg_path], check=True)
+            add_jpeg_to_gallery(jpeg_path, arg_parts[1])
+
         elif path.endswith('.pdf'):
 
             pages = get_pages(path)

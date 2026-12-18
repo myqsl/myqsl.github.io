@@ -47,6 +47,7 @@ function initLightbox() {
   const lb = document.getElementById('galleryLightbox');
   const lbImg = document.getElementById('galleryLightboxImage');
   const counter = document.getElementById('galleryLightboxCounter');
+  const caption = document.getElementById('galleryLightboxCaption');
   const closeBtn = lb?.querySelector('.gallery-lightbox-close');
   const prevBtn = lb?.querySelector('.gallery-lightbox-prev');
   const nextBtn = lb?.querySelector('.gallery-lightbox-next');
@@ -85,6 +86,8 @@ document.querySelectorAll('.post-gallery img').forEach(img => {
     current = (index + images.length) % images.length;
 
     lbImg.src = images[current].href;
+    caption.textContent = images[current].querySelector('img')?.alt || '';
+    caption.hidden = !caption.textContent;
     counter.textContent = `${current + 1} / ${images.length}`;
 
     prevBtn.hidden = images.length < 2;

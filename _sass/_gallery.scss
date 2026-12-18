@@ -59,6 +59,7 @@
     padding: 54px 70px;
     box-sizing: border-box;
     background: rgba(0, 0, 0, .94);
+    flex-direction: column;
   }
 
   .gallery-lightbox-image {
@@ -122,6 +123,18 @@
     transform: translateX(-50%);
     color: #fff;
     font: 14px/1.4 sans-serif;
+  }
+  
+  .gallery-lightbox-caption {
+    color: white;
+    text-align: center;
+    font-size: 0.95rem;
+    padding: 12px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   @media (max-width: 600px) {

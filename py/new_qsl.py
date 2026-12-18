@@ -141,7 +141,7 @@ with tempfile.TemporaryDirectory() as tmpdir:
                 language: 
                 date: 
                 time: 
-                location: Moscow, Russia (inside city)
+                location: Moscow, Russia
                 receiver: Airspy HF+ Discovery
                 antenna: YouLoop
                 station: 

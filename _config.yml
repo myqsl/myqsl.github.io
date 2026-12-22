@@ -25,6 +25,8 @@ navigation:
     url: /all.html
   - text: Sites
     url: /sites.html
+  - text: Leningrad
+    url: /leningrad.html
   - text: Blog
     url: /blog.html
   - text: About

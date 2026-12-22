@@ -27,6 +27,8 @@ navigation:
     url: /sites.html
   - text: Leningrad
     url: /leningrad.html
+  - text: Radio Moscow
+    url: /moscow.html
   - text: Blog
     url: /blog.html
   - text: About

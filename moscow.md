@@ -26,6 +26,8 @@ title: Советское иновещание / Radio Moscow
 
 [Записи Томаса Гавараса](https://shortwavearchive.com/search?q=Gavaras)
 
+Записи позывных: [1](https://www.iaswww.com/swmp3/intervalsignals/index_is.php)(в поиске набрать moscow)
+
 
 ## Воспоминания и QSL-карточки
 

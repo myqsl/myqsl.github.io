@@ -2,7 +2,7 @@
 layout: page
 ---
 
-{% assign qsls = site.posts | where: 'serie', page.code | sort: 'report_sent' | reverse %}
+{% assign qsls = site.posts | where: 'serie', page.code | sort: 'date' | reverse %}
 
 <div class="post-gallery">
 

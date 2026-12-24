@@ -9,7 +9,7 @@ layout: page
 {% for qsl in qsls %}
 
 <div class="post-summary"><p>
-{% if qsl.report_sent %}This is from {{ qsl.report_sent | date: "%B, %Y" }}. {% endif %}<a href="{{ qsl.url }}">More...</a>
+This is from {{ qsl.date | date: "%B, %Y" }}. <a href="{{ qsl.url }}">More...</a>
 </p></div>
 
 {% for image in qsl.gallery %}
